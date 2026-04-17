@@ -1,0 +1,556 @@
+@font-face {
+    font-family: "Neue Haas Grotesk";
+    src: url(NeueHaasDisplayLight.ttf);
+}
+
+:root {
+    --base-100: #fff;
+    --base-200: #7a7a7a;
+    --base-300:  #896f5b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-transform: uppercase;
+    font-family: "Neue Haas Grotesk";
+    font-size: clamp(5rem, 15vw, 15rem);
+    font-weight: 800;
+    letter-spacing: -2%;
+    line-height: 0.8;
+}
+
+p {
+    font-family: "Neue Haas Grotesk";
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+h1 .word, p .line {
+    position: relative;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+.preloader-backdrop {
+    position: fixed;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--base-100);
+    color: var(--base-200);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 0;
+}
+
+.pb-row {
+    width: 100%;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.pb-row:nth-child(2) {
+    align-items: flex-end;
+}
+
+.pb-row #pb-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px dashed var(--base-200);
+}
+
+.preloader {
+    position: fixed;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--base-300);
+    color: var(--base-100);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    will-change: transform, clip-path;
+    z-index: 2;
+}
+
+.p-row {
+    width: 100%;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.p-row .p-col {
+    display: flex;
+    gap: 6rem;
+    align-items: flex-end;
+}
+
+.preloader-btn-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20rem;
+    height: 20rem;
+}
+
+.pbc-svg-strokes, #pbc-logo, #pbc-label, #pbc-outro-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#pbc-logo {
+    width: 5rem;
+    height: 5rem;
+}
+
+#pbc-label, #pbc-outro-label {
+    font-size: 0.9rem;
+}
+
+.pbc-svg-strokes, .pbc-svg-strokes svg {
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    padding: 1.5rem;
+    
+    background-image: linear-gradient(to bottom, rgba(84,67, 57, 0) 78%, #544339 100%), url("Fondo-EREC-2.png");
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: var(--base-100);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transform: scale(0.75);
+    will-change: transform;
+    z-index: 1;
+    
+    background-attachment: fixed;
+    
+    overflow: hidden;
+}
+
+.hero h1 {
+    width: 90%;
+    position: relative; 
+}
+
+.hero .preloader-revealer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--base-100);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    will-change: transform;
+}
+
+.hero h1 {
+    width: 90%;
+}
+
+@media (max-width: 1000px) {
+    .pb-row .pb-col:nth-child(1), .pb-row .pb-col:nth-child(2), .pb-row .pb-col:nth-child(5) {
+        display: none;
+    }
+}
+
+
+/**/
+section {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.one {
+    background-color: #544339;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    margin-top: -1px;
+    height: 125svh;
+}
+
+.two {
+    background-color: #a48d78;
+    color: #fff;
+    clip-path: polygon(0 15vh, 100% 0, 100% 100%, 0% 100%);
+    margin-top: -15vh; 
+    padding-top: 20vh; 
+    position: relative;
+    z-index: 1;
+}
+
+.three {
+    background-color: #694a47;
+    color: #fff;
+    height: 125svh;
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    height: 75svh;
+    background-color: #544339;
+    color: #fff;
+    overflow: hidden;
+}
+
+.footer-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateY(-35%);
+    will-change: transform;
+}
+
+#footer-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.footer-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-row:nth-child(1) .footer-col:nth-child(1) {
+    flex: 3;
+}
+
+.footer-row:nth-child(1) .footer-col:nth-child(2) {
+    flex: 2;
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-sub-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-row h2 {
+    width: 75%;
+}
+
+@media (max-width: 1000px) {
+    .footer-col:nth-child(1) {
+        flex-direction: column;
+        gap: 4rem;
+    }
+
+    .footer-row h2 {
+        width: 100%;
+    }
+}
+
+#footer-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#footer-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.footer-row-center {
+    position: absolute;
+    bottom: 25px; 
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    padding: 0 5%; 
+    
+    pointer-events: none;
+    z-index: 10;
+}
+
+.footer-absolute-title {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.footer-row-main-title {
+    font-size: clamp(1rem, 3vw, 2.5rem); 
+    font-family: "Neue Haas Grotesk", sans-serif;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.3em; 
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap; 
+    opacity: 0.9;
+}
+
+
+body.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+
+.section-content {
+    width: 100%;
+    padding: 2rem 10%; 
+    
+    max-width: 800px;
+    margin: 0 auto;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.section-content h2 {
+    font-family: "Neue Haas Grotesk", sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.section-content p {
+    font-size: clamp(1rem, 4vw, 1.25rem) !important;
+    
+    line-height: 1.2 !important; 
+    
+    max-width: 90%; 
+    margin-top: 1rem;
+    word-wrap: break-word;
+}
+
+.line-wrapper {
+    overflow: hidden;
+    display: block;
+}
+
+.line-inner {
+    display: block;
+}
+
+.btn-container {
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.btn-evangelio {
+    position: relative;
+    display: inline-block;
+    padding: 1rem 3rem;
+    color: #fff;
+    text-decoration: none;
+    font-family: "Neue Haas Grotesk", sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%; /* Más ancho para que cubra la diagonal */
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    
+    transform: translateX(-110%) skewX(-15deg);
+    
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.btn-evangelio:hover {
+    color: #fff; 
+    border-color: #fff;
+}
+
+.btn-evangelio:hover .btn-fill {
+    transform: translateX(-15%) skewX(-15deg);
+}
+
+.btn-evangelio:active {
+    transform: scale(0.95);
+}
+
+.three.active .btn-container {
+
+}
+
+#desktop-blocker {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #896f5b;
+    color: #fff;
+    z-index: 999999;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    font-family: "Neue Haas Grotesk", sans-serif;
+}
+
+.blocker-content h1 {
+    font-size: 2.5rem;
+    letter-spacing: 0.4em;
+    margin-bottom: 1.5rem;
+}
+
+.blocker-content p {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+.blocker-action {
+    margin-top: 3rem;
+    font-size: 0.7rem;
+    border: 1px dashed #444;
+    padding: 1rem;
+    display: inline-block;
+}
+
+@media (min-width: 1025px) {
+    #desktop-blocker {
+        display: flex;
+    }
+    
+    body {
+        overflow: hidden !important;
+    }
+}
+
+
+.music-btn-visible {
+    position: absolute;
+    bottom: -28%; /* Lo ubica bien abajo del círculo grande */
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    color: #fff;
+    font-family: "Neue Haas Grotesk", sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 20;
+    transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+    text-align: center;
+}
+
+.music-btn-visible:hover {
+    background-color: #fff;
+    color: #896f5b;
+    border-color: #fff;
+}
+
+.music-btn-visible {
+    outline: none; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.music-btn-visible:focus,
+.music-btn-visible:active {
+    outline: none;
+}
+
+.btn-evangelio {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+}
+
+.btn-evangelio:focus, 
+.btn-evangelio:active,
+.btn-evangelio span:focus {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
